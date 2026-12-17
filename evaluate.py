@@ -2,7 +2,7 @@ import csv
 
 from detector import analyse
 
-with open("messages.csv", encoding="utf-8") as f:
+with open("test_messages.csv", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 scams = caught = safe = false_alarms = 0

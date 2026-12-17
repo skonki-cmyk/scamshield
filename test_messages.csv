@@ -1,0 +1,21 @@
+message,label
+"Dear customer, your SIM will stop working tonight. Call our executive to verify.",scam
+"This is CBI. A case is registered against your Aadhaar. Do not disconnect the call.",scam
+"Join our VIP stock tips group and double your money in 10 days.",scam
+"Instant loan approved without documents. Send Rs 999 file charge.",scam
+"Your courier could not be delivered. Update your address at http://post-track.example",scam
+"I am your manager, stuck in a meeting. Buy gift cards and send me the codes.",scam
+"Your FASTag KYC is pending and will be deactivated today.",scam
+"Accidentally sent a code to your phone, can you forward it to me?",scam
+"Claim your free government laptop. Register with your bank details.",scam
+"We recorded you through your camera. Send bitcoin or we share the video.",scam
+"Your OTP for login is XXXXXX. Valid for 10 minutes.",safe
+"Fee payment last date is Friday. Pay through the college portal.",safe
+"Your card has been blocked as you requested. Visit the branch for a new one.",safe
+"Dinner is ready, come home soon.",safe
+"Your cab is arriving in 5 minutes.",safe
+"Please submit your KYC documents in person at the branch this week.",safe
+"The hackathon results are out at https://college.example/results",safe
+"Urgent: lab timing changed to 2 PM today.",safe
+"Your salary has been credited to your account.",safe
+"Happy birthday! Have a great year ahead.",safe
