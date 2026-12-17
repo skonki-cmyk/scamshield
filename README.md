@@ -1,19 +1,19 @@
 # ScamShield
-Checks a message for common signs of online fraud.
+Checks a message for signs of online fraud, using hand-written rules and an ML model.
 
 ## Run
     pip install -r requirements.txt
     streamlit run app.py
 
-## Test
-    python -m pytest
-
 ## How it works
-`detector.py` holds the rules and scoring. `app.py` is the web page.
-English only, rule-based. It can miss scams and can flag genuine messages.
+- Rules (`detector.py`) flag OTP requests, threats, fees and suspicious links.
+- A TF-IDF and logistic regression model raises "Low" results to "Medium" if they look like scams.
 
-## Next steps
-1. Collect labelled messages and measure the rules' accuracy.
-2. Add an ML model (scikit-learn) and compare it with the rules.
-3. Screenshot upload (OCR), Telugu and Hindi.
-4. FastAPI, PostgreSQL and community reports.
+## Results on 20 test messages (synthetic)
+| Approach | Scams caught | Safe wrongly flagged |
+|---|---|---|
+| Rules | 1/10 | 1/10 |
+| ML model | 7/10 | 1/10 |
+
+## Limitations
+English only. The data is made up and small, so real-world accuracy is unknown.
