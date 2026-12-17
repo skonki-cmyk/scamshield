@@ -7,10 +7,16 @@ from sklearn.pipeline import make_pipeline
 
 from detector import analyse
 
-ADVICE = {
-    "High": "Do not click, reply or pay. Contact the organisation using its official number.",
-    "Medium": "Verify through an official website or phone number before doing anything.",
-    "Low": "No strong warning signs found. This does not guarantee the message is safe.",
+STEPS = {
+    "High": ["Do not click, reply or pay.", "Block the sender.",
+             "Contact the organisation on its official number."],
+    "Medium": ["Do not act yet.", "Verify through an official website or number."],
+    "Low": ["No strong warning signs, but stay careful.", "Never share an OTP or PIN."],
+}
+EXAMPLES = {
+    "KYC alert": "Your account will be blocked today. Update KYC immediately: http://bit.ly/x1",
+    "Prize": "You won a lottery! Pay Rs 500 processing fee.",
+    "Friendly chat": "Are we meeting for lunch at 1?",
 }
 
 
@@ -23,13 +29,22 @@ def load_model():
     return model
 
 
+def fill(text):
+    st.session_state.message = text
+
+
 st.set_page_config(page_title="ScamShield", page_icon="🛡️")
 st.title("🛡️ ScamShield")
-st.write("Paste a suspicious message to check it for signs of fraud.")
+st.subheader("Check a message before you trust it")
 
-message = st.text_area("Message", height=180)
+st.caption("Try an example")
+for column, (name, text) in zip(st.columns(3), EXAMPLES.items()):
+    column.button(name, on_click=fill, args=(text,), use_container_width=True)
 
-if st.button("Check message", type="primary"):
+message = st.text_area("Message", key="message", height=160,
+                       placeholder="Paste an SMS, WhatsApp or email message here")
+
+if st.button("Check message", type="primary", use_container_width=True):
     if not message.strip():
         st.info("Paste a message first.")
     else:
@@ -38,12 +53,23 @@ if st.button("Check message", type="primary"):
         model_says_scam = load_model().predict([message])[0] == "scam"
         if model_says_scam and level == "Low":
             level = "Medium"
-        show = {"High": st.error, "Medium": st.warning, "Low": st.success}[level]
-        show(f"{level} risk")
-        for item in result["signs"]:
-            st.text(f"• {item['sign']}: “{item['found']}”")
-        if model_says_scam:
-            st.text("• The ML model finds this similar to scam messages")
-        st.write(ADVICE[level])
 
+        show = {"High": st.error, "Medium": st.warning, "Low": st.success}[level]
+        show(f"### {level} risk")
+
+        signs = [f"{s['sign']}: “{s['found']}”" for s in result["signs"]]
+        if model_says_scam:
+            signs.append("The ML model finds this similar to scam messages")
+
+        left, right = st.columns(2)
+        with left.container(border=True):
+            st.markdown("**Warning signs**")
+            for sign in signs or ["None found"]:
+                st.text(f"• {sign}")
+        with right.container(border=True):
+            st.markdown("**What to do**")
+            for step in STEPS[level]:
+                st.text(f"• {step}")
+
+st.divider()
 st.caption("Lost money? In India, call 1930 or report at cybercrime.gov.in.")
