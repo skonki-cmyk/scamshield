@@ -21,7 +21,10 @@ RULES = [
      r"(bit\.ly/|tinyurl\.com/|cutt\.ly/|\.apk\b)"),
     ("Contains a link", 10, r"(https?://|www\.)\S+"),
     ("Claims police or a parcel problem", 50,
-     r"\b(parcel has drugs|police are coming|stay on (the )?video call)\b"),]
+     r"\b(parcel has drugs|police are coming|stay on (the )?video call)\b"),    ("Someone on a new number asks for money", 35,
+     r"\bnew number\b.{0,80}\b(money|send|upi)\b"),
+    ("Asks you to return money sent by mistake", 35,
+     r"\bby mistake\b.{0,60}\b(return|send it back|refund)\b"),]
 
 # "Never share your OTP" is a safety notice, not a request.
 SAFE_NOTICE = re.compile(
