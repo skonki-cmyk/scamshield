@@ -1,6 +1,8 @@
 # ScamShield
 Checks a message for signs of online fraud, using hand-written rules and an ML model.
 
+**Live demo:** https://scamshield-33yesfnwetbpbzxs2t3lwx.streamlit.app/
+
 ## Run
     pip install -r requirements.txt
     streamlit run app.py
